@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 
 sudo apt-get update
 sudo apt-get install -y build-essential gawk git python3
-# Teammate-Nehith-RISCV-gem5/makefile cross compilers
+# RISC-V-gem5/makefile cross compilers
 sudo apt-get install -y gcc-riscv64-unknown-elf gcc-riscv64-linux-gnu
 # gem5 build dependencies (https://www.gem5.org/documentation/general_docs/building)
 sudo apt-get install -y scons python3-dev python3-pip python3-venv python3-pydot m4 pkg-config \

@@ -2,6 +2,16 @@
 
 An experiment on whether the idle floating-point unit of a superscalar CPU can be given part of an integer program's work, so integer and floating-point execution units run in parallel.
 
+This is a two-person course project (Krishnan R and Maka Nehith, IIT Hyderabad). The joint report is [`RISC-V-gem5/FinalReport.pdf`](RISC-V-gem5/FinalReport.pdf).
+
+| | Krishnan | Maka Nehith |
+|---|---|---|
+| Kernels | Factorial, 1-D convolution | Matrix multiplication, minimum element |
+| Code | `Codes/Factorial programs/`, `Codes/Integer Convolutions/` | `RISC-V-gem5/src/` |
+| Simulation | X86 O3 gem5 sweep over IU count, latencies and `-O` level (`gem5/`) | RISC-V O3 gem5 runs (`RISC-V-gem5/makefile`) |
+
+The report's best-case figures are roughly 9% to 32% faster, depending on kernel and `-O` level. The X86 gem5 sweep in this repo re-checks them. Only convolution at `-O3` holds up (about 2x, through compiler vectorisation), and factorial and matrix multiplication do not gain.
+
 ## The idea
 
 A modern core has several integer units (IU) and floating-point units (FPU), but integer-only code leaves the FPUs idle. For workloads built from long chains of independent multiply/add operations, the chain can be split in two:
@@ -36,7 +46,7 @@ flowchart LR
 |---|---|---|
 | `Codes/Factorial programs/` | Factorial | integer, float, double, integrated (integer + FPU split) |
 | `Codes/Integer Convolutions/` | 1-D convolution | integer, float, double, integrated |
-| `Teammate-Nehith-RISCV-gem5/` | Matrix multiplication (loop swap, unrolling, float offload), minimum element, plus the group's final report | see its README |
+| `RISC-V-gem5/` | Matrix multiplication (loop swap, unrolling, float offload) and minimum element by Maka Nehith, the RISC-V gem5 makefile, and the joint `FinalReport.pdf` | see its README |
 | `Codes/Matrix Multiplication programs/` | Matrix multiplication | integer, float, integrated |
 | `gem5/` | Harnesses and scripts for the gem5 sweep over the integrated kernels | see "gem5 results" below |
 
@@ -51,7 +61,7 @@ bash setup.sh                  # gcc, RISC-V cross compilers, gem5 build deps; b
 WITH_GEM5=1 bash setup.sh      # additionally clones gem5 v25.1.0.1 (https://github.com/gem5/gem5) into ~/gem5 and builds build/X86/gem5.opt
 ```
 
-The gem5 build runs `scons build/X86/gem5.opt -j$(nproc)` and takes 30-90 minutes with several GB of disk and RAM, so it is opt-in. The gem5 sweep then runs with `cd gem5 && xargs -P4 -L1 ./one.sh < jobs.txt` (see "gem5 results"). `Teammate-Nehith-RISCV-gem5/makefile` needs a separate RISC-V gem5 build (`scons build/RISCV/gem5.opt`) in a `gem5/` folder next to it; that part is not set up by the script.
+The gem5 build runs `scons build/X86/gem5.opt -j$(nproc)` and takes 30-90 minutes with several GB of disk and RAM, so it is opt-in. The gem5 sweep then runs with `cd gem5 && xargs -P4 -L1 ./one.sh < jobs.txt` (see "gem5 results"). `RISC-V-gem5/makefile` needs a separate RISC-V gem5 build (`scons build/RISCV/gem5.opt`) in a `gem5/` folder next to it; that part is not set up by the script.
 
 ## Building and running
 
@@ -130,6 +140,6 @@ What the runs show:
 
 ## Limitations
 
-- The native timings above are from compiled programs on a normal CPU. The gem5 results are X86 O3 only (a RISC-V setup by a teammate is in `Teammate-Nehith-RISCV-gem5/` and was not re-run on RISC-V here), one deterministic run per point, small kernels, a fixed cache hierarchy, and a modelled FU pool. The gem5 effect for convolution at `-O3` is a compiler-vectorisation effect, not proof that scalar FPU offload relieves saturated integer units.
+- The native timings above are from compiled programs on a normal CPU. The gem5 results are X86 O3 only (the RISC-V gem5 setup in `RISC-V-gem5/` was not re-run on RISC-V here; I only re-checked its kernels on X86), one deterministic run per point, small kernels, a fixed cache hierarchy, and a modelled FU pool. The gem5 effect for convolution at `-O3` is a compiler-vectorisation effect, not proof that scalar FPU offload relieves saturated integer units.
 - The `IU`/`FPU` parameters are a model supplied by the programmer; they are not read from hardware.
 - Single machine, no variance or confidence intervals.
