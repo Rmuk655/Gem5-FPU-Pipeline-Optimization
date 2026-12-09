@@ -10,3 +10,9 @@ graphify-out/
 gem5/bin/
 gem5/src/
 gem5/out/
+
+# third-party document kept locally, not redistributed
+Project_Problem_Statement.pdf
+
+# Joint report with roll numbers stays local
+RISC-V-gem5/FinalReport.pdf

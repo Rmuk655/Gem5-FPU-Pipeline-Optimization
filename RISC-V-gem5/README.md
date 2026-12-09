@@ -1,6 +1,6 @@
 # RISC-V gem5 experiments (Maka Nehith) and the joint final report
 
-Part of the group project; copied unchanged from https://github.com/MakaNehith/Speeding-up-Integer-Programs-with-FPUs (group project; `FinalReport.pdf` lists both authors). Matrix multiplication and minimum-element are his; factorial and convolution here are the same kernels as in `Codes/` with a different test harness.
+Part of the group project; copied unchanged from https://github.com/MakaNehith/Speeding-up-Integer-Programs-with-FPUs (group project). Matrix multiplication and minimum-element are his; factorial and convolution here are the same kernels as in `Codes/` with a different test harness.
 
 His `makefile` targets RISC-V gem5 (`riscv64-*-gcc`, `se.py --cpu-type=O3CPU --caches --l2cache`) and expects a `gem5/` checkout that is not included. The numbers in his report come from that setup and were not re-run here.
 

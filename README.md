@@ -2,7 +2,7 @@
 
 An experiment on whether the idle floating-point unit of a superscalar CPU can be given part of an integer program's work, so integer and floating-point execution units run in parallel.
 
-This is a two-person course project (Krishnan R and Maka Nehith, IIT Hyderabad). The joint report is [`RISC-V-gem5/FinalReport.pdf`](RISC-V-gem5/FinalReport.pdf).
+This is a two-person project (Krishnan R and Maka Nehith).
 
 | | Krishnan | Maka Nehith |
 |---|---|---|
@@ -46,11 +46,11 @@ flowchart LR
 |---|---|---|
 | `Codes/Factorial programs/` | Factorial | integer, float, double, integrated (integer + FPU split) |
 | `Codes/Integer Convolutions/` | 1-D convolution | integer, float, double, integrated |
-| `RISC-V-gem5/` | Matrix multiplication (loop swap, unrolling, float offload) and minimum element by Maka Nehith, the RISC-V gem5 makefile, and the joint `FinalReport.pdf` | see its README |
+| `RISC-V-gem5/` | Matrix multiplication (loop swap, unrolling, float offload) and minimum element by Maka Nehith, and the RISC-V gem5 makefile | see its README |
 | `Codes/Matrix Multiplication programs/` | Matrix multiplication | integer, float, integrated |
 | `gem5/` | Harnesses and scripts for the gem5 sweep over the integrated kernels | see "gem5 results" below |
 
-Each folder also holds a `* time reports.txt` file with the compiler flags and measured timings. `Project_Problem_Statement.pdf` is the original problem statement.
+Each folder also holds a `* time reports.txt` file with the compiler flags and measured timings.
 
 ## Setup
 
