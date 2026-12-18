@@ -33,7 +33,7 @@ void print_matrix(int m, int n, int matrix[m][n])
 int main()
 {
     int m, n, p;
-    scanf("%d %d %d", &m, &n, &p);
+    if (scanf("%d %d %d", &m, &n, &p) != 3 || m <= 0 || n <= 0 || p <= 0) return 1;
     int matrix_1[m][n], matrix_2[n][p], product[m][p];
     for (int i = 0; i < m; i++)
     {

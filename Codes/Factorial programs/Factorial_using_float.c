@@ -53,7 +53,7 @@ int main()
     // clock_t start, end;
     // double cpu_time_used;
     int n;
-    scanf("%d", &n);
+    if (scanf("%d", &n) != 1) return 1;
     double average_time = 0;
     for (int i = 0; i < no_of_trials; i++)
     {
