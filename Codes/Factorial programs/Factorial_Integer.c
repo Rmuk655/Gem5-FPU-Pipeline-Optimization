@@ -49,12 +49,7 @@ int main()
         average_time = average_time + elapsed;
     }
     average_time = average_time / no_of_trials;
-    // start = clock();
-    // fact_int(n);
-    // end = clock();
-    // cpu_time_used = ((double)(end - start)) / CLOCKS_PER_SEC;
     printf("The factorial of %d is %llu\n", n, fact_int(n));
     printf("The maximum valid value of n in fact_int(n) is %d\n", max_valid_n_int());
     printf("Average elapsed time: %.9f seconds\n", average_time);
-    // printf("The time taken by the program is %lf seconds.", cpu_time_used);
 }

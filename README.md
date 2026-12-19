@@ -10,7 +10,7 @@ This is a two-person project (Krishnan R and Maka Nehith).
 | Code | `Codes/Factorial programs/`, `Codes/Integer Convolutions/` | `RISC-V-gem5/src/` |
 | Simulation | X86 O3 gem5 sweep over IU count, latencies and `-O` level (`gem5/`) | RISC-V O3 gem5 runs (`RISC-V-gem5/makefile`) |
 
-The report's best-case figures are roughly 9% to 32% faster, depending on kernel and `-O` level. The X86 gem5 sweep in this repo re-checks them. In simulation only convolution at `-O3` holds up (about 2x, through compiler vectorisation), and factorial and matrix multiplication do not gain. In native timings the factorial gain at `-O3` (about 25%) did reproduce on a second machine, so it appears on real hardware but not in the simulated X86 model.
+In the native time reports the float versions of factorial and convolution are roughly 3% to 32% faster than integer-only, depending on kernel, machine model and `-O` level. The X86 gem5 sweep in this repo re-checks them. In simulation only convolution at `-O3` holds up (about 2x, through compiler vectorisation), and factorial and matrix multiplication do not gain. A native re-run of the factorial at `-O2` on a second machine gave about 7% for float, so a small gain appears on real hardware but not in the simulated X86 model.
 
 ## The idea
 

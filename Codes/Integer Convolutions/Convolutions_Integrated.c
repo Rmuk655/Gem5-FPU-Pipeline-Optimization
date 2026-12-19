@@ -35,15 +35,6 @@ void convolution_float(int m, int n, int A[m], int B[n], int C[m + n - 1])
     }
 
     float k = pow((float)FPU / (float)IU, 1) * pow((float)IU_cycles / (float)FPU_cycles, 3);
-    // int split;
-    // if (k > 1)
-    // {
-    //     split = (int)k;
-    // }
-    // else
-    // {
-    //     split = (int)(1 / k);
-    // }
     float index = m * k / (k + 1);
     int split_index = (int)index;
 
@@ -51,7 +42,6 @@ void convolution_float(int m, int n, int A[m], int B[n], int C[m + n - 1])
     {
         for (int j = 0; j < n; j++)
         {
-            // if (j % split == 0)
             if (i < split_index)
             {
                 float prod = (float)A[i] * (float)B[j];
